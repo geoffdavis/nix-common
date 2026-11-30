@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-SHRZHcOb/xGIkhuCy+uKROOjOw+SyIiz1DY5uTRBAfc=",
+            "sha256": "sha256-W4IU+PCC8xh0ILJ7QGO5tPTZQSzWbqQ21tGWatWCcA8=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.331/darwin-arm64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.332/darwin-arm64/claude"
         },
-        "version": "2.1.331"
+        "version": "2.1.332"
     },
     "claude-code-linux-x64": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-TACDnPRr6ys47DEBBfLVOPf5Mh/kbGNimbdLyrlGJrE=",
+            "sha256": "sha256-ot8fQbsAJQmSkmQg0AY/ibEny4Gr3ShNvvuAxQ/x0CY=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.331/linux-x64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.332/linux-x64/claude"
         },
-        "version": "2.1.331"
+        "version": "2.1.332"
     },
     "codex-linux-x64": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ft8Y7B3g/CFaXMbV6lGor6q+pWK5BgOOdl3NUkICcNM=",
+            "sha256": "sha256-q5y/dwcHEuTNa6cdyWz1YQJCWs8x9yp59ObE8QUODHI=",
             "type": "url",
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.115/github-copilot-1.0.115-darwin-arm64.tgz"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-darwin-arm64.tgz"
         },
-        "version": "1.0.115"
+        "version": "1.0.117"
     },
     "copilot-cli-linux-x64": {
         "cargoLock": null,
@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-5BhfqVgXdLlHkkFYOiXdv9MOkSlPSNI3knncBMC2Mmc=",
+            "sha256": "sha256-CAKHZxecKD34LRyosOuABOasjqnppdK5uC1S3Xubg34=",
             "type": "url",
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.115/github-copilot-1.0.115-linux-x64.tgz"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-linux-x64.tgz"
         },
-        "version": "1.0.115"
+        "version": "1.0.117"
     },
     "terraform-darwin-arm64": {
         "cargoLock": null,
