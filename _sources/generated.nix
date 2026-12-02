@@ -7,42 +7,42 @@
 }: {
   claude-code-darwin-arm64 = {
     pname = "claude-code-darwin-arm64";
-    version = "2.1.332";
+    version = "2.1.334";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.332/darwin-arm64/claude";
-      sha256 = "sha256-W4IU+PCC8xh0ILJ7QGO5tPTZQSzWbqQ21tGWatWCcA8=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.334/darwin-arm64/claude";
+      sha256 = "sha256-mUAPUQaS5v984aW4FsLoitWsj2fkqsbfylfTrG9qEn0=";
     };
   };
   claude-code-linux-x64 = {
     pname = "claude-code-linux-x64";
-    version = "2.1.332";
+    version = "2.1.334";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.332/linux-x64/claude";
-      sha256 = "sha256-ot8fQbsAJQmSkmQg0AY/ibEny4Gr3ShNvvuAxQ/x0CY=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.334/linux-x64/claude";
+      sha256 = "sha256-OPibWszgxljNAUWttTsnvNJvoEbwaNhY8t+YyfBGewU=";
     };
   };
   codex-linux-x64 = {
     pname = "codex-linux-x64";
-    version = "0.172.0";
+    version = "0.173.0";
     src = fetchurl {
-      url = "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "sha256-Y+OwAGXtf2IWbQUi4X9mPLhmox2A0D5jNlSC7TSh2ZE=";
+      url = "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-nqNmnIh43mV42K2GZTNi2fBrK8KFJHoVhXp/hFzhPew=";
     };
   };
   copilot-cli-darwin-arm64 = {
     pname = "copilot-cli-darwin-arm64";
-    version = "1.0.117";
+    version = "1.0.118";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-darwin-arm64.tgz";
-      sha256 = "sha256-q5y/dwcHEuTNa6cdyWz1YQJCWs8x9yp59ObE8QUODHI=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.118/github-copilot-1.0.118-darwin-arm64.tgz";
+      sha256 = "sha256-v0VU2zATypRWxM7crTGxNqrrjAru/fSCwIa9N+me7mw=";
     };
   };
   copilot-cli-linux-x64 = {
     pname = "copilot-cli-linux-x64";
-    version = "1.0.117";
+    version = "1.0.118";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-linux-x64.tgz";
-      sha256 = "sha256-CAKHZxecKD34LRyosOuABOasjqnppdK5uC1S3Xubg34=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.118/github-copilot-1.0.118-linux-x64.tgz";
+      sha256 = "sha256-TqLH8pkRS28bRJ2wwmSX8CjJFBgNYAz4SrtQZf1uJZo=";
     };
   };
   terraform-darwin-arm64 = {
