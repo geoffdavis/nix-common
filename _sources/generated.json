@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-W4IU+PCC8xh0ILJ7QGO5tPTZQSzWbqQ21tGWatWCcA8=",
+            "sha256": "sha256-X/fRMuprTHvteebVHWF1hafj3SS2m+xVkE++1oXkd3I=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.332/darwin-arm64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/darwin-arm64/claude"
         },
-        "version": "2.1.332"
+        "version": "2.1.336"
     },
     "claude-code-linux-x64": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ot8fQbsAJQmSkmQg0AY/ibEny4Gr3ShNvvuAxQ/x0CY=",
+            "sha256": "sha256-XTQEFl284nmeUjdTYaNwQVHJJ82xx9K0LseEeqIfJto=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.332/linux-x64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.336/linux-x64/claude"
         },
-        "version": "2.1.332"
+        "version": "2.1.336"
     },
     "codex-linux-x64": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Y+OwAGXtf2IWbQUi4X9mPLhmox2A0D5jNlSC7TSh2ZE=",
+            "sha256": "sha256-w1TQhxRSFUnxt/aN4AwezqsWcu9iH0IegDugVqelEBM=",
             "type": "url",
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
         },
-        "version": "0.172.0"
+        "version": "0.174.0"
     },
     "copilot-cli-darwin-arm64": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-q5y/dwcHEuTNa6cdyWz1YQJCWs8x9yp59ObE8QUODHI=",
+            "sha256": "sha256-Y3zV/6uO0EWbVsjAqLUHaJEFjjybHPFshwMqfCB5Xik=",
             "type": "url",
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-darwin-arm64.tgz"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.120/github-copilot-1.0.120-darwin-arm64.tgz"
         },
-        "version": "1.0.117"
+        "version": "1.0.120"
     },
     "copilot-cli-linux-x64": {
         "cargoLock": null,
@@ -68,11 +68,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-CAKHZxecKD34LRyosOuABOasjqnppdK5uC1S3Xubg34=",
+            "sha256": "sha256-Wy2bOZ1c3+Ii+JKVYAmgBTMKZ/MCkv47MiFHS+sIE+s=",
             "type": "url",
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.117/github-copilot-1.0.117-linux-x64.tgz"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.120/github-copilot-1.0.120-linux-x64.tgz"
         },
-        "version": "1.0.117"
+        "version": "1.0.120"
     },
     "terraform-darwin-arm64": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-2gx+8nipETR4YnWOdXOlkHNl5mSFwmN89cIXxeInmS4=",
+            "sha256": "sha256-HsgYaU9JBaAW802vEx6m6KBY0cj7Ax7KO2OhnR8i0YQ=",
             "type": "url",
-            "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_arm64.zip"
+            "url": "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_darwin_arm64.zip"
         },
-        "version": "1.17.2"
+        "version": "1.17.3"
     },
     "terraform-linux-x64": {
         "cargoLock": null,
@@ -98,10 +98,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-5vFrLwsTfuVynKqMTnmjuuTuJhrNGYofz6hYSmKWYFs=",
+            "sha256": "sha256-wCDaPiuearFIQRkDS/5CM6orFmn8EOJFXt3tAgzNBRA=",
             "type": "url",
-            "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip"
+            "url": "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip"
         },
-        "version": "1.17.2"
+        "version": "1.17.3"
     }
 }
