@@ -29,9 +29,11 @@
 # 60-minute installation tokens every 30 minutes (lib.nixGithubTokenMint),
 # so there is nothing to renew by hand.
 #
-# The App needs NO permissions beyond the mandatory metadata:read, and the
-# minter refuses any token wider than that: any valid token can read public
-# repositories, which is all nix needs. Install it on a single public repo.
+# Create the App with NO permissions at all: any valid token can read public
+# repositories, which is all nix needs. Installed on an account, such an App
+# offers no repository picker ("read access to public resources") and its
+# tokens come back with `"permissions": {}`. The minter refuses any token
+# wider than metadata:read, so a mis-configured App fails closed.
 #
 # ## Shape
 #
@@ -73,7 +75,7 @@
 
   mint = import ../shell/nix-github-token-mint.nix {
     inherit pkgs;
-    inherit (cfg.app) appId installationId repositories;
+    inherit (cfg.app) appId installationId repositories permissions;
     keyFile = cfg.app.privateKeyFile;
     inherit (cfg) tokenFile;
   };
@@ -122,7 +124,17 @@ in {
         default = [];
         description = ''
           Repository names to scope each token to. Empty = every repository
-          the installation covers. Either way the token is metadata:read only.
+          the installation covers (none, for an App with no permissions).
+        '';
+      };
+      permissions = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.enum ["read"]);
+        default = {};
+        example = {metadata = "read";};
+        description = ''
+          Permissions each token asks for. `{}` (the default) suits an App
+          created with no permissions; `{ metadata = "read"; }` down-scopes
+          an App that has more. Tokens wider than metadata:read are refused.
         '';
       };
       privateKeyOpRef = lib.mkOption {

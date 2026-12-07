@@ -12,6 +12,8 @@
 #     keyFile = "/run/secrets/app-key";
 #     tokenFile = "/run/nix-github-token/access-tokens.conf";
 #     repositories = ["some-public-repo"];   # optional; [] = whole installation
+#     permissions = {metadata = "read";};    # optional; the default. {} for an App
+#                                            # that has no permissions at all
 #     fileMode = "0444";                     # optional; default 0600
 #     metricsFile = "/var/lib/prometheus-node-exporter/nix-github-token.prom"; # optional
 #   }
@@ -24,11 +26,15 @@
 # App's private key, lives 60 minutes, and is re-minted every 30, so there
 # is no expiry to track.
 #
-# ## The token is always down-scoped to metadata:read
+# ## The token never carries more than metadata:read
 #
-# The request asks for `permissions = { metadata = "read"; }` and nothing
-# else, and the script REFUSES a token whose returned permissions or
-# repositories differ from what it asked for. That is what makes the token
+# By default the request asks for `permissions = { metadata = "read"; }`,
+# which down-scopes an App that has more (a CI runner App). An App created
+# with NO permissions must ask for none (`permissions = {}`): GitHub answers
+# 422 when a token asks for a permission the App lacks, and returns
+# `"permissions": {}` for a plain request. Either way the script REFUSES a
+# token whose returned permissions are not a subset of metadata:read, or
+# whose repositories differ from the ones asked for. That is what makes the token
 # safe to leave in a world-readable file: it can read public repositories
 # (any valid token can, measured 2026-12-07: 200 on a third-party repo's
 # commits API, 302 on a nixpkgs tarball, x-ratelimit-limit 5000) and
@@ -55,6 +61,7 @@
   keyFile,
   tokenFile,
   repositories ? [],
+  permissions ? {metadata = "read";},
   fileMode ? "0600",
   metricsFile ? null,
   name ? "nix-github-token-mint",
@@ -62,7 +69,7 @@
   inherit (pkgs) lib;
   esc = lib.escapeShellArg;
   request =
-    builtins.toJSON ({permissions.metadata = "read";}
+    builtins.toJSON ({inherit permissions;}
       // lib.optionalAttrs (repositories != []) {inherit repositories;});
   wantRepos = lib.concatStringsSep "," (lib.sort lib.lessThan repositories);
 in
@@ -144,7 +151,7 @@ in
       fi
 
       # Refuse anything wider than asked for: the file may be world-readable.
-      if [ "$(jq -c '.permissions' <<<"$resp")" != '{"metadata":"read"}' ]; then
+      if ! jq -e '.permissions | type == "object" and (to_entries | all(.key == "metadata" and .value == "read"))' <<<"$resp" >/dev/null; then
         echo "${name}: token carries permissions beyond metadata:read; refusing it" >&2
         drop_if_stale
         exit 1
