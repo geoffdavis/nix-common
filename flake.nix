@@ -282,5 +282,12 @@
     # source home/zsh.nix does — no copy-paste drift. Call as
     #   nix-common.lib.zshInteractiveInit { inherit pkgs; profile = "nas"; }
     lib.zshInteractiveInit = import ./modules/shell/interactive-aliases.nix;
+
+    # The GitHub App token minter behind homeModules.nix-github-token, for
+    # SYSTEM-level consumers that mint from a key root holds (e.g. a CI
+    # runner App on a NixOS host). Returns a writeShellApplication; see the
+    # file header for arguments.
+    #   nix-common.lib.nixGithubTokenMint { inherit pkgs; appId = …; … }
+    lib.nixGithubTokenMint = import ./modules/shell/nix-github-token-mint.nix;
   };
 }
