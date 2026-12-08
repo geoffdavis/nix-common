@@ -70,10 +70,10 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796675936,
-        "narHash": "sha256-t+7aPtwOHQRXCQt6C8DosNL+ZEd4SsJ+4IYgda7TK4g=",
+        "lastModified": 1796688107,
+        "narHash": "sha256-1za3j79fgmhUUyiDG3u/DWsB0/be8nybxuMjMd7EhEc=",
         "ref": "refs/heads/main",
-        "rev": "eb729a56998617a26d9ca2c885f48a36719924dd",
+        "rev": "2ab880ab2b66a04dbbfa751ef523bf4a12fc6a26",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NousResearch/hermes-agent"
