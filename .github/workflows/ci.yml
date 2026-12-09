@@ -13,6 +13,12 @@ concurrency:
 
 jobs:
   lint:
+    # Self-hosted runners are trusted nix clients of the fleet cache: never run
+    # fork-PR code on them. Fork PRs skip these jobs (a skipped required check
+    # reports as passing, so the PR still needs a maintainer to re-run it from
+    # a branch in this repo before merging). Repo setting backs this up: Actions
+    # approval is required for all external contributors.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/lint.yml
     with:
       # nvfetcher-generated lockfile carries fetcher params (fetchgit etc.)
@@ -21,6 +27,7 @@ jobs:
         _sources/
 
   flake-check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     # Self-hosted nix runner pool; Nix + warm store already present.
     runs-on: [self-hosted, nix, x86_64-linux]
     steps:
@@ -33,6 +40,7 @@ jobs:
   # vice-versa). Plain bash — no nix needed, so it stays fast and can't be
   # broken by an eval error elsewhere.
   module-contract:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, nix, x86_64-linux]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
