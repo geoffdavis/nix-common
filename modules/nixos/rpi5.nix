@@ -30,6 +30,12 @@
   ...
 }: let
   cfg = config.my.rpi5;
+  # nixpkgs' own agetty command for serial-getty@ (login program, issue
+  # files), with its trailing `%I --keep-baud $TERM` pinned to 115200. The
+  # assertion below catches nixpkgs changing that tail.
+  serialGettyCmd =
+    lib.replaceStrings ["%I --keep-baud $TERM"] ["%I 115200 $TERM"]
+    (lib.last config.systemd.services."serial-getty@".serviceConfig.ExecStart);
 in {
   imports = [./rpi-firmware-prune.nix];
 
@@ -292,10 +298,28 @@ in {
     # systemd-getty-generator only instantiates serial-getty@ for
     # /dev/console, which is tty0 here, so the debug UART needs the unit named
     # explicitly or it stays write-only.
+    #
+    # asDropin, NOT a full unit: declared plainly, NixOS writes a complete
+    # serial-getty@ttyAMA10.service that shadows the serial-getty@ template,
+    # dropping its Restart=always. The getty then ran exactly once -- the first
+    # login timeout, logout, or burst of line noise taken as a username ended
+    # it for good (talos-pi5-01/03, 2026-12-09, found when an FT4232H was
+    # cabled to all three nodes).
+    #
+    # Fixed 115200 instead of nixpkgs' bare `--keep-baud`, which inherits
+    # whatever speed the port was left at: talos-pi5-02's getty came back at
+    # 9600 while its kernel console stayed at 115200.
     systemd.services."serial-getty@ttyAMA10" = {
-      enable = true;
+      overrideStrategy = "asDropin";
       wantedBy = ["multi-user.target"];
+      serviceConfig.ExecStart = ["" serialGettyCmd];
     };
+    assertions = [
+      {
+        assertion = lib.hasInfix "%I 115200 " serialGettyCmd;
+        message = "rpi5: nixpkgs' serial-getty@ ExecStart no longer ends in `%I --keep-baud $TERM`; re-derive serialGettyCmd so ttyAMA10 keeps a fixed 115200.";
+      }
+    ];
 
     # nixos-hardware's raspberry-pi-5 module already contributes these;
     # listed again because a board that cannot reach its NVMe root in stage 1
