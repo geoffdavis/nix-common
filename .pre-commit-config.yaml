@@ -56,11 +56,14 @@ repos:
         language: system
         files: '^\.github/workflows/.*\.ya?ml$'
 
-
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
-    hooks:
       # Local last line of defense: catch a secret BEFORE it reaches the
       # remote. GitGuardian scans server-side (post-push), so this hook closes
       # the window where a committed secret is already on GitHub's servers.
+      # Uses the gitleaks binary on PATH (language: system) instead of the
+      # upstream golang hook, which builds from source and needs cgo/gcc —
+      # absent on NixOS.
       - id: gitleaks
+        name: gitleaks (secret scan)
+        entry: gitleaks git --pre-commit --redact --staged --verbose
+        language: system
+        pass_filenames: false
