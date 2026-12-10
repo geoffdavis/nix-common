@@ -69,6 +69,25 @@
     done
   '';
 
+  # Clear stale locks before each backup. A run that dies mid-flight (the
+  # laptop suspending off the network, a SIGKILL) leaves its non-exclusive
+  # lock behind; backups ignore it, but the server's exclusive
+  # forget/prune/check refuse to start while ANY lock exists. Observed
+  # 2026-12-10: one such lock, two months old, had blocked every
+  # server-side forget/prune/check on a laptop's repo since October.
+  #
+  # `unlock` without --remove-all removes only locks restic judges stale
+  # (older than 30 min, or this host's with a dead PID), so the server's
+  # own maintenance and any live run keep theirs. The append-only
+  # rest-server permits lock deletion. Wired as a `-`-prefixed
+  # ExecStartPre, so a failure here never costs the backup.
+  unlockScript = pkgs.writeShellScript "nas-backup-unlock-${cfg.name}" ''
+    set -u
+    export RESTIC_REPOSITORY_FILE=${lib.escapeShellArg cfg.repositoryFile}
+    export RESTIC_PASSWORD_FILE=${lib.escapeShellArg cfg.passwordFile}
+    ${pkgs.restic}/bin/restic unlock
+  '';
+
   # notify-send, but at most once per notify.minIntervalSec. The stamp lives
   # in the user's XDG_RUNTIME_DIR: the unit already requires that directory
   # to reach the session bus at all, and the user owns it, so this needs no
@@ -229,6 +248,8 @@ in {
         };
         # Deliberately no pruneOpts: the server is append-only; Backrest prunes.
       };
+      # `-`: a failed unlock is logged but never fails the unit.
+      systemd.services."restic-backups-${cfg.name}".serviceConfig.ExecStartPre = ["-${unlockScript}"];
     }
 
     (lib.mkIf cfg.preflight.enable {
