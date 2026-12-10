@@ -284,6 +284,24 @@
       # feed, e.g. an xbar plugin). stderr is captured rather than left to
       # flow straight to StandardErrorPath, so the TCC denials can be
       # collapsed below; everything else still reaches the log verbatim.
+      # ── clear stale locks ────────────────────────────────────────────────
+      # A run that dies mid-backup (the laptop sleeping off the network,
+      # launchd killing the job on a daemon reload) cannot remove its own
+      # non-exclusive lock. The next backup does not care, but every
+      # EXCLUSIVE operation does: the server's forget/prune/check refuse to
+      # start while any lock exists, stale or not. Observed on a personal
+      # Mac 2026-12-10 — four such locks (oldest two months) had blocked
+      # every server-side forget/prune/check since early November, so the
+      # hourly snapshots piled up with nothing trimming them.
+      #
+      # `unlock` without --remove-all removes only locks restic itself
+      # judges stale: older than 30 min, or this host's with a dead PID. A
+      # live run (ours is excluded by the flock above; another host's, or
+      # the server's own maintenance, holds a fresh lock) is never touched.
+      # The append-only rest-server permits lock deletion. Best effort: a
+      # failure here must not cost the backup.
+      ${pkgs.restic}/bin/restic unlock${cacertArg} >/dev/null 2>&1 || true
+
       err=$(${pkgs.coreutils}/bin/mktemp)
       ${pkgs.restic}/bin/restic backup${hostArg}${pathArgs}${excludeArgs}${cacertArg} --json > ${lib.escapeShellArg progressFile} 2>"$err"
       rc=$?
