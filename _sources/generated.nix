@@ -31,18 +31,18 @@
   };
   copilot-cli-darwin-arm64 = {
     pname = "copilot-cli-darwin-arm64";
-    version = "1.0.127";
+    version = "1.0.128";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.127/github-copilot-1.0.127-darwin-arm64.tgz";
-      sha256 = "sha256-nxjaw3A3eQf2LxlnCBEhItM/CWpYf/K7IL857RyAZzA=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.128/github-copilot-1.0.128-darwin-arm64.tgz";
+      sha256 = "sha256-1vXhoeof/Df2CWoEGAMXuWH4/P2cJpLW9NXdewzkkMo=";
     };
   };
   copilot-cli-linux-x64 = {
     pname = "copilot-cli-linux-x64";
-    version = "1.0.127";
+    version = "1.0.128";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.127/github-copilot-1.0.127-linux-x64.tgz";
-      sha256 = "sha256-3s/4uxmbFBXI33/48ycSz5tmBhUJIUTxZ54gsd9ngrI=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.128/github-copilot-1.0.128-linux-x64.tgz";
+      sha256 = "sha256-jX1fvfMamAk025Vlxm94HrBXq0uKq/rWL4KPXTyqDVs=";
     };
   };
   terraform-darwin-arm64 = {
