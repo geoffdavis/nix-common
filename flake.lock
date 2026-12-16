@@ -70,10 +70,10 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797396064,
-        "narHash": "sha256-eVX0hKKGh6ib1NYulb1AKnj9YcUlIhs5xlG7piY/778=",
+        "lastModified": 1797433189,
+        "narHash": "sha256-N5GQsqasnvCkpiNFxpWmOApHMyIKXj0riRN8H3xhHL4=",
         "ref": "refs/heads/main",
-        "rev": "09537b23e71ee844e4e7d507a9523fc19de4d484",
+        "rev": "4ff69a6e0e445cd2d644103bd9c1cce5f5fb8ca0",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NousResearch/hermes-agent"
@@ -236,11 +236,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
