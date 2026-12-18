@@ -7,26 +7,26 @@
 }: {
   claude-code-darwin-arm64 = {
     pname = "claude-code-darwin-arm64";
-    version = "2.1.348";
+    version = "2.1.352";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.348/darwin-arm64/claude";
-      sha256 = "sha256-qV2x54xryMhVT1uI89uIdrCZD2CUe/w5S/1qqyN97fw=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.352/darwin-arm64/claude";
+      sha256 = "sha256-NmvqGphFhEpUuSj5n7dGocGSTD6s6saEufYB56ZdUUg=";
     };
   };
   claude-code-linux-x64 = {
     pname = "claude-code-linux-x64";
-    version = "2.1.348";
+    version = "2.1.352";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.348/linux-x64/claude";
-      sha256 = "sha256-S52RxDn+YTZ9BseXqJSlmDi4K4s4FCVmA2HPBM/MUlc=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.352/linux-x64/claude";
+      sha256 = "sha256-i8lKhG02U1HFicPiSbPBXeD0+nsX4yuQOtE32c/fovo=";
     };
   };
   codex-linux-x64 = {
     pname = "codex-linux-x64";
-    version = "0.178.0";
+    version = "0.179.0";
     src = fetchurl {
-      url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "sha256-STYm1hi6SGyTItJz9HXSirVdRTAcSCfxSLcCo5N3qE0=";
+      url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-QVvdEVKZm21Uw2mG+48Lb88O1t/R/eq28xNyc88es88=";
     };
   };
   copilot-cli-darwin-arm64 = {
