@@ -74,6 +74,20 @@ jobs:
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }} --comment'
+          # The review often started its first (gating) subagent in the
+          # background and ended its turn to wait ("I'll wait for the agent's
+          # completion notification"). A non-interactive run ends with that
+          # turn, so the job passed after a few turns with no review and no
+          # comment (nix-viasat#104, nix-oceaneering#206, nix-personal#962;
+          # see the result step below). Appended to the system prompt, not
+          # the slash-command prompt, whose trailing text becomes the
+          # command's arguments.
+          claude_args: >-
+            --append-system-prompt "This is a non-interactive run: it ends
+            as soon as you end your turn, and no notification will ever
+            arrive. Run every subagent in the foreground and wait for its
+            result. Never end your turn while an agent or task is still
+            running; finish every step of the review first."
 
       # The action hides Claude's own output, so a run that fails before any
       # model call (auth, usage limit, bad model) shows only "is_error:true".
