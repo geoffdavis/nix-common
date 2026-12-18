@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-qV2x54xryMhVT1uI89uIdrCZD2CUe/w5S/1qqyN97fw=",
+            "sha256": "sha256-NmvqGphFhEpUuSj5n7dGocGSTD6s6saEufYB56ZdUUg=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.348/darwin-arm64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.352/darwin-arm64/claude"
         },
-        "version": "2.1.348"
+        "version": "2.1.352"
     },
     "claude-code-linux-x64": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-S52RxDn+YTZ9BseXqJSlmDi4K4s4FCVmA2HPBM/MUlc=",
+            "sha256": "sha256-i8lKhG02U1HFicPiSbPBXeD0+nsX4yuQOtE32c/fovo=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.348/linux-x64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.352/linux-x64/claude"
         },
-        "version": "2.1.348"
+        "version": "2.1.352"
     },
     "codex-linux-x64": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-STYm1hi6SGyTItJz9HXSirVdRTAcSCfxSLcCo5N3qE0=",
+            "sha256": "sha256-QVvdEVKZm21Uw2mG+48Lb88O1t/R/eq28xNyc88es88=",
             "type": "url",
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
         },
-        "version": "0.178.0"
+        "version": "0.179.0"
     },
     "copilot-cli-darwin-arm64": {
         "cargoLock": null,
