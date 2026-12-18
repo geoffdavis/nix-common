@@ -86,6 +86,8 @@ jobs:
         env:
           EXEC_FILE: ${{ steps.claude-review.outputs.execution_file }}
         run: |
+          # Single quotes on purpose: the script is JavaScript, not shell.
+          # shellcheck disable=SC2016
           bun -e '
             const fs = require("fs");
             const msgs = JSON.parse(fs.readFileSync(process.env.EXEC_FILE, "utf8"));
@@ -96,4 +98,41 @@ jobs:
             const msg = [text, errs].filter(Boolean).join(" | ") || "(empty result)";
             console.log(`Claude result (subtype=${r.subtype}, is_error=${r.is_error}): ${msg}`);
             console.log(`::error title=Claude failed::${msg.split("\n")[0]}`);
+          '
+
+      # Why a run was quiet. With path_to_claude_code_executable and
+      # allowed_bots set, the action does not start Claude in auto mode
+      # (src/modes/permission-mode.ts), so a tool call that no allow rule
+      # covers is denied, and the logs only ever showed a count. The runners
+      # are ephemeral, so the transcript is gone once the job ends. Print,
+      # for every run: the result summary (turns, cost, final message, which
+      # says why a review stopped early) and each denied call with its input
+      # cut to 200 characters. GitHub masks secrets in this output.
+      - name: Show Claude's result and denied tool calls
+        if: always() && steps.claude-review.outputs.execution_file != ''
+        shell: bash
+        env:
+          EXEC_FILE: ${{ steps.claude-review.outputs.execution_file }}
+        run: |
+          # Single quotes on purpose: the script is JavaScript, not shell.
+          # shellcheck disable=SC2016
+          bun -e '
+            const fs = require("fs");
+            let msgs;
+            try { msgs = JSON.parse(fs.readFileSync(process.env.EXEC_FILE, "utf8")); }
+            catch (e) { console.log(`Cannot read the execution file: ${e.message}`); process.exit(0); }
+            const r = [...msgs].reverse().find((m) => m && m.type === "result");
+            if (!r) { console.log("No result message in the execution file."); process.exit(0); }
+            const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+            console.log(`subtype=${r.subtype} is_error=${r.is_error} turns=${r.num_turns} cost_usd=${r.total_cost_usd}`);
+            console.log("::group::Final message");
+            console.log(cut(r.result, 3000) || "(empty)");
+            console.log("::endgroup::");
+            const denials = r.permission_denials ?? [];
+            console.log(`Denied tool calls: ${denials.length}`);
+            for (const d of denials) {
+              const i = d.tool_input ?? {};
+              const what = i.command ?? i.url ?? i.file_path ?? JSON.stringify(i);
+              console.log(`  ${d.tool_name}: ${cut(String(what).replace(/\s+/g, " "), 200)}`);
+            }
           '
