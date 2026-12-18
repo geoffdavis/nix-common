@@ -55,3 +55,26 @@ jobs:
           path_to_claude_code_executable: ${{ steps.nixtools.outputs.claude }}
           additional_permissions: |
             actions: read
+
+      # The action hides Claude's own output, so a run that fails before any
+      # model call (auth, usage limit, bad model) shows only "is_error:true".
+      # Print just the final result message, which for a failed run is the
+      # error text (an API 401, a usage-limit notice), not the transcript or
+      # any tool output.
+      - name: Show why Claude failed
+        if: failure() && steps.claude.outputs.execution_file != ''
+        shell: bash
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          bun -e '
+            const fs = require("fs");
+            const msgs = JSON.parse(fs.readFileSync(process.env.EXEC_FILE, "utf8"));
+            const r = [...msgs].reverse().find((m) => m && m.type === "result");
+            if (!r) { console.log("No result message in the execution file."); process.exit(0); }
+            const text = String(r.result ?? "").slice(0, 2000);
+            const errs = (r.errors ?? []).join("; ").slice(0, 2000);
+            const msg = [text, errs].filter(Boolean).join(" | ") || "(empty result)";
+            console.log(`Claude result (subtype=${r.subtype}, is_error=${r.is_error}): ${msg}`);
+            console.log(`::error title=Claude failed::${msg.split("\n")[0]}`);
+          '
