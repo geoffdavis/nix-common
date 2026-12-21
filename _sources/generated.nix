@@ -7,18 +7,18 @@
 }: {
   claude-code-darwin-arm64 = {
     pname = "claude-code-darwin-arm64";
-    version = "2.1.352";
+    version = "2.1.353";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.352/darwin-arm64/claude";
-      sha256 = "sha256-NmvqGphFhEpUuSj5n7dGocGSTD6s6saEufYB56ZdUUg=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.353/darwin-arm64/claude";
+      sha256 = "sha256-xLWWXdvFoEjwMOSk/8ev5XLIXeET7K8m8e0dvisSXeU=";
     };
   };
   claude-code-linux-x64 = {
     pname = "claude-code-linux-x64";
-    version = "2.1.352";
+    version = "2.1.353";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.352/linux-x64/claude";
-      sha256 = "sha256-i8lKhG02U1HFicPiSbPBXeD0+nsX4yuQOtE32c/fovo=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-x64/claude";
+      sha256 = "sha256-bIu/QfaTYuhKtiv8JhzW0ZHejIwAT+TEqTd05MCN85k=";
     };
   };
   codex-linux-x64 = {
@@ -31,18 +31,18 @@
   };
   copilot-cli-darwin-arm64 = {
     pname = "copilot-cli-darwin-arm64";
-    version = "1.0.128";
+    version = "1.0.129";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.128/github-copilot-1.0.128-darwin-arm64.tgz";
-      sha256 = "sha256-1vXhoeof/Df2CWoEGAMXuWH4/P2cJpLW9NXdewzkkMo=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.129/github-copilot-1.0.129-darwin-arm64.tgz";
+      sha256 = "sha256-Fbb7Lz6zhGAiHdANbfQL9q5PLwUiIDkZISegppgpPZQ=";
     };
   };
   copilot-cli-linux-x64 = {
     pname = "copilot-cli-linux-x64";
-    version = "1.0.128";
+    version = "1.0.129";
     src = fetchurl {
-      url = "https://github.com/github/copilot-cli/releases/download/v1.0.128/github-copilot-1.0.128-linux-x64.tgz";
-      sha256 = "sha256-jX1fvfMamAk025Vlxm94HrBXq0uKq/rWL4KPXTyqDVs=";
+      url = "https://github.com/github/copilot-cli/releases/download/v1.0.129/github-copilot-1.0.129-linux-x64.tgz";
+      sha256 = "sha256-ECSnsuUldhc7sHdzoZB404UAEQ9G1y7GsWfeGAIPngM=";
     };
   };
   terraform-darwin-arm64 = {
