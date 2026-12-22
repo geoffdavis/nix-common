@@ -7,18 +7,18 @@
 }: {
   claude-code-darwin-arm64 = {
     pname = "claude-code-darwin-arm64";
-    version = "2.1.353";
+    version = "2.1.355";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.353/darwin-arm64/claude";
-      sha256 = "sha256-xLWWXdvFoEjwMOSk/8ev5XLIXeET7K8m8e0dvisSXeU=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.355/darwin-arm64/claude";
+      sha256 = "sha256-YkL8TIg9YV+kmtBR7+ZLWHm8jVgCUs9eheu2hg7mSFM=";
     };
   };
   claude-code-linux-x64 = {
     pname = "claude-code-linux-x64";
-    version = "2.1.353";
+    version = "2.1.355";
     src = fetchurl {
-      url = "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-x64/claude";
-      sha256 = "sha256-bIu/QfaTYuhKtiv8JhzW0ZHejIwAT+TEqTd05MCN85k=";
+      url = "https://downloads.claude.ai/claude-code-releases/2.1.355/linux-x64/claude";
+      sha256 = "sha256-dMVTjd29usxwH1WtqbSfWyh5CSlnj87+fi4MAzHkjrI=";
     };
   };
   codex-linux-x64 = {
