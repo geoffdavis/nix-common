@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-xLWWXdvFoEjwMOSk/8ev5XLIXeET7K8m8e0dvisSXeU=",
+            "sha256": "sha256-YkL8TIg9YV+kmtBR7+ZLWHm8jVgCUs9eheu2hg7mSFM=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.353/darwin-arm64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/darwin-arm64/claude"
         },
-        "version": "2.1.353"
+        "version": "2.1.355"
     },
     "claude-code-linux-x64": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-bIu/QfaTYuhKtiv8JhzW0ZHejIwAT+TEqTd05MCN85k=",
+            "sha256": "sha256-dMVTjd29usxwH1WtqbSfWyh5CSlnj87+fi4MAzHkjrI=",
             "type": "url",
-            "url": "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-x64/claude"
+            "url": "https://downloads.claude.ai/claude-code-releases/2.1.355/linux-x64/claude"
         },
-        "version": "2.1.353"
+        "version": "2.1.355"
     },
     "codex-linux-x64": {
         "cargoLock": null,
